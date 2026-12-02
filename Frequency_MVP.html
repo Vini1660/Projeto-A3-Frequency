@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#12305a">
+    <title>Frequency — Presença que conecta</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f2f5fa;
+            color: #142b4e;
+            font: 16px/1.5 system-ui, sans-serif
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #dbe4ef
+        }
+
+        header div {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px
+        }
+
+        .mark {
+            display: inline-grid;
+            place-items: center;
+            background: #2455ce;
+            color: white;
+            border-radius: 13px;
+            width: 40px;
+            height: 40px;
+            margin-right: 10px
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 28px 20px 40px
+        }
+
+        h1 {
+            font-size: clamp(27px, 4vw, 42px);
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin: 8px 0
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 23px
+        }
+
+        p {
+            margin: 8px 0 16px
+        }
+
+        .muted {
+            color: #50617c
+        }
+
+        .small {
+            font-size: 13px
+        }
+
+        .tag {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #2455ce
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dbe4ef;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 18px 0;
+            box-shadow: 0 8px 24px #1839620a
+        }
+
+        .hero {
+            background: #142e59;
+            color: white;
+            border: 0;
+            padding: 30px
+        }
+
+        .hero .tag,
+        .hero .muted {
+            color: #d4e1ff
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .metric {
+            padding: 17px;
+            background: #f2f5fa;
+            border-radius: 14px
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 32px
+        }
+
+        button,
+        select,
+        input {
+            font: inherit;
+            min-height: 46px;
+            border-radius: 12px
+        }
+
+        button {
+            border: 1px solid transparent;
+            background: #2455ce;
+            color: white;
+            padding: 12px 20px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        button.secondary {
+            background: white;
+            color: #214cb6;
+            border-color: #b9cbea
+        }
+
+        button.ghost {
+            background: transparent;
+            color: #2455ce;
+            padding: 9px 12px
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #b15f00;
+            outline-offset: 3px
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center
+        }
+
+        .primary {
+            width: 100%;
+            font-size: 18px;
+            min-height: 58px
+        }
+
+        .hero .primary {
+            background: white;
+            color: #153569
+        }
+
+        .pill {
+            display: inline-block;
+            background: #e0f5eb;
+            color: #14583e;
+            border-radius: 30px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .pill.warn {
+            background: #fff0d5;
+            color: #784c00
+        }
+
+        .notice {
+            padding: 14px 16px;
+            background: #e8efff;
+            border-radius: 12px;
+            color: #193d87
+        }
+
+        .error {
+            background: #fce8e8;
+            color: #902626
+        }
+
+        .success {
+            text-align: center;
+            padding: 28px
+        }
+
+        .tick {
+            font-size: 40px;
+            background: #e0f5eb;
+            color: #176448;
+            border-radius: 100%;
+            width: 76px;
+            height: 76px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 15px
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 15px 0;
+            border-bottom: 1px solid #e4eaf2
+        }
+
+        .row:last-child {
+            border: 0
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 12px 0 5px
+        }
+
+        input,
+        select {
+            border: 1px solid #b8c8db;
+            padding: 10px 12px;
+            width: 100%;
+            background: white;
+            color: #142b4e
+        }
+
+        header select {
+            width: auto;
+            max-width: 100%
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 650;
+            padding: 12px 0;
+            color: #2455ce
+        }
+
+        footer {
+            text-align: center;
+            color: #50617c;
+            font-size: 13px;
+            padding: 20px
+        }
+
+        #message:empty {
+            display: none
+        }
+
+        @media(min-width:760px) {
+            .grid {
+                grid-template-columns: 1.5fr 1fr;
+                align-items: start
+            }
+
+            .primary {
+                width: auto;
+                min-width: 260px
+            }
+        }
+
+        @media(max-width:400px) {
+            .card {
+                padding: 18px
+            }
+
+            main {
+                padding: 20px 14px
+            }
+
+            .actions button {
+                width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div><span class="brand"><span class="mark" aria-hidden="true">✓</span>frequency.</span><label
+                style="margin:0">Perfil <select id="role" aria-label="Perfil">
+                    <option value="student">Aluno</option>
+                    <option value="teacher">Professor</option>
+                    <option value="coord">Coordenação</option>
+                </select></label></div>
+    </header>
+    <main id="main" tabindex="-1">
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="view"></div>
+    </main>
+    <footer>Projeto A3 • Universidade São Judas • Dados fictícios · Persistência local</footer>
+    <script>
+        const key = 'frequency-simples-v1', students = ['Mariana Silva', 'Bruno Lima', 'Carla Oliveira', 'Diego Santos']; const $ = s => document.querySelector(s); const initial = () => ({open: true, records: [], center: null, radius: 150, cep: '', address: ''}); let state; try {state = JSON.parse(localStorage.getItem(key)) || initial()} catch {state = initial()} let role = 'student', screen = 'home', attempt = 0, student = 0; const subject = 'Usabilidade, Desenvolvimento Web, Mobile e Jogos'; const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); function save() {try {localStorage.setItem(key, JSON.stringify(state))} catch {message('Dados mantidos somente nesta sessão.', true)} } function message(t, bad = false) {$('#message').className = 'notice' + (bad ? ' error' : ''); $('#message').textContent = t} function clear() {$('#message').textContent = ''} function record() {return state.records.find(r => r.student === student)} function date(t) {return new Date(t).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'})} function button(t, a, cls = '') {return `<button class="${cls}" data-action="${a}">${t}</button>`} function render() {const r = record(), count = state.records.length; let html = ''; if (role === 'student') {if (screen === 'confirm' && r) {html = `<section class="card success"><div class="tick" aria-hidden="true">✓</div><span class="pill">Presença registrada</span><h1>Tudo certo, ${students[student].split(' ')[0]}!</h1><p>${subject}</p><p class="muted">${date(r.time)} · ${esc(r.mode)}</p>${button('Voltar para minhas aulas', 'home', 'primary')}</section>`} else {html = `<span class="tag">Área do aluno</span><h1>Olá, ${students[student].split(' ')[0]}!</h1><p class="muted">Sua aula de hoje está aqui.</p><div class="grid"><section class="card hero"><span class="tag">Aula atual</span><h2>${subject}</h2><p class="muted">Engenharia de Software · Sala 304</p><span class="pill ${!state.open && !r ? 'warn' : ''}">${r ? '✓ Presença registrada' : state.open ? 'Registro aberto' : 'Registro encerrado'}</span><p></p>${r ? button('Ver comprovante', 'confirm', 'primary') : state.open ? button('Confirmar presença', 'demo', 'primary') : '<p>Aguarde a abertura pelo professor.</p>'}<p class="small muted">Modo demonstração: simula estar dentro do perímetro, sem solicitar GPS.</p>${!r && state.open ? '<details><summary style="color:#d4e1ff">Testar com localização real</summary><p class="small muted">Ao clicar, você autoriza uma consulta pontual à localização. O professor precisa configurar o local.</p><button class="secondary" data-action="gps">Usar GPS real</button></details>' : ''}</section><section class="card"><h2>Meu histórico</h2>${r ? `<div class="row"><div><b>Aula de hoje</b><br><span class="muted small">${date(r.time)}</span></div><span class="pill">Presente</span></div>` : '<p class="muted">Ainda não há registros.</p>'}<label for="student">Aluno de teste</label><select id="student">${students.map((s, i) => `<option value="${i}" ${student === i ? 'selected' : ''}>${s}</option>`).join('')}</select></section></div>`} } else {html = `<span class="tag">${role === 'teacher' ? 'Área do professor' : 'Coordenação'}</span><h1>${role === 'teacher' ? 'Presença da turma' : 'Frequência acadêmica'}</h1><p class="muted">${subject}</p><section class="card"><div class="stats"><div class="metric"><strong>${count}/4</strong>Presentes</div><div class="metric"><strong>${count * 25}%</strong>Frequência da aula</div></div>${role === 'teacher' ? `<p><span class="pill ${state.open ? '' : 'warn'}">${state.open ? 'Registro aberto' : 'Registro encerrado'}</span></p><div class="actions">${button(state.open ? 'Encerrar chamada' : 'Abrir chamada', 'toggle')}${button('Reiniciar demonstração', 'reset', 'secondary')}</div>` : ''}</section><section class="card"><h2>Alunos</h2>${students.map((s, i) => {const r = state.records.find(r => r.student === i); return `<div class="row"><div><b>${s}</b><br><span class="small muted">${r ? date(r.time) + ' · ' + esc(r.mode) : 'Sem registro'}</span></div><span class="pill ${r ? '' : 'warn'}">${r ? 'Presente' : 'Pendente'}</span>${role === 'teacher' && !r ? button('Marcar presença', 'manual:' + i, 'secondary') : ''}</div>`}).join('')}<p></p>${button('Exportar relatório CSV', 'export', 'secondary')}</section>${role === 'teacher' ? `<section class="card"><details><summary>Configuração opcional de GPS e endereço</summary><p>Não é necessário configurar para apresentar em sala. O perímetro real é de 150 metros.</p>${button('Definir minha localização como centro', 'center', 'secondary')}<p class="muted">${state.center ? 'Centro configurado.' : 'Centro não configurado.'}</p><label for="cep">CEP do campus</label><input id="cep" inputmode="numeric" maxlength="9" value="${esc(state.cep)}" placeholder="00000-000"><p></p>${button('Consultar endereço (ViaCEP)', 'cep', 'secondary')}<p id="address" class="muted">${esc(state.address)}</p></details></section>` : ''}`}; $('#view').innerHTML = html}
+        function add(i, mode) {if (state.records.some(r => r.student === i)) return; state.records.push({student: i, time: new Date().toISOString(), mode}); save(); if (role === 'student') screen = 'confirm'; render()} function gps(center) {if (!navigator.geolocation || !isSecureContext) {message('GPS indisponível. Use HTTPS ou localhost, ou confirme no modo demonstração.', true); return } if (!center && !state.center) {message('O professor ainda não configurou a localização. Use o modo demonstração.', true); return } const token = ++attempt, who = student; message('Consultando localização…'); navigator.geolocation.getCurrentPosition(p => {if (token !== attempt) return; const {latitude: lat, longitude: lon, accuracy} = p.coords; if (center) {state.center = {lat, lon}; save(); render(); message('Local da aula configurado.'); return } if (!state.open) {message('Registro encerrado.', true); return } const rad = x => x * Math.PI / 180, c = state.center, a = Math.sin(rad(lat - c.lat) / 2) ** 2 + Math.cos(rad(c.lat)) * Math.cos(rad(lat)) * Math.sin(rad(lon - c.lon) / 2) ** 2, d = 6371000 * 2 * Math.asin(Math.min(1, Math.sqrt(a))); if (accuracy > 100 || d > state.radius) {message('Localização fora do perímetro ou GPS impreciso. Tente novamente ou procure o professor.', true); return } clear(); add(who, 'GPS real')}, () => message('Não foi possível acessar a localização. Você pode usar a demonstração.', true), {enableHighAccuracy: true, timeout: 12000, maximumAge: 0})}
+        $('#role').onchange = e => {attempt++; role = e.target.value; screen = 'home'; clear(); render()}; document.addEventListener('change', e => {if (e.target.id === 'student') {attempt++; student = Number(e.target.value); screen = 'home'; clear(); render()} }); document.addEventListener('click', async e => {let b = e.target.closest('[data-action]'); if (!b) return; let [a, i] = b.dataset.action.split(':'); clear(); if (a === 'home' || a === 'confirm') {screen = a; render()} if (a === 'demo' && state.open) add(student, 'Simulação de presença'); if (a === 'gps') gps(false); if (a === 'center') gps(true); if (a === 'toggle') {state.open = !state.open; save(); render()} if (a === 'manual') add(Number(i), 'Registro manual'); if (a === 'reset' && confirm('Apagar os registros de demonstração?')) {state = initial(); save(); render()} if (a === 'export') {let csv = '\uFEFFAluno;Situação;Horário;Origem\n' + students.map((s, i) => {let r = state.records.find(x => x.student === i); return [s, r ? 'Presente' : 'Pendente', r ? date(r.time) : '', r?.mode || ''].join(';')}).join('\n'); let u = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})), el = document.createElement('a'); el.href = u; el.download = 'frequency-presenca.csv'; el.click(); setTimeout(() => URL.revokeObjectURL(u), 1000)} if (a === 'cep') {let cep = $('#cep').value.replace(/\D/g, ''); if (cep.length !== 8) {message('Informe um CEP com oito dígitos.', true); return } b.disabled = true; try {const res = await fetch('https://viacep.com.br/ws/' + cep + '/json/', {signal: AbortSignal.timeout(9000)}), data = await res.json(); if (!res.ok || data.erro) throw Error(); state.cep = cep; state.address = [data.logradouro, data.bairro, data.localidade, data.uf].filter(Boolean).join(', '); save(); render(); message('Endereço consultado com sucesso.')} catch {message('Não foi possível consultar a ViaCEP. Verifique a internet e tente novamente.', true)} finally {b.disabled = false} } }); render();</script>
+</body>
+
+</html>
